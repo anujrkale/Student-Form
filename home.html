@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* General Font & Background */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f6fafd;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Outer Containers */
+        .centered {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .header-box {
+            width: 480px;
+            text-align: center;
+            background: #eceafd;
+            color: #6f41ec;
+            font-weight: 600;
+            font-size: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            padding: 16px 0 14px 0;
+            box-shadow: 0 2px 14px 0 #efefef;
+        }
+        .footer-box {
+            width: 480px;
+            text-align: center;
+            background: #e4f4ee;
+            color: #338874;
+            font-weight: 600;
+            font-size: 20px;
+            border-radius: 12px;
+            margin-top: 18px;
+            padding: 16px 0 14px 0;
+            box-shadow: 0 2px 14px 0 #efefef;
+        }
+
+        /* Form Card */
+        .registration-form {
+            width: 480px;
+            background: linear-gradient(135deg, #daacee 2%, #fed8f2 100%);
+            border-radius: 14px;
+            box-shadow: 0 4px 24px 0 #ebdae8;
+            padding: 32px 32px 24px 32px;
+            margin-bottom: 16px;
+            border: 1px solid #ddc3ef;
+        }
+        .form-title {
+            text-align: center;
+            color: #fff;
+            font-weight: 700;
+            font-size: 24px;
+            background: linear-gradient(90deg, #ba60ea 40%, #e250b9 100%);
+            padding: 14px 0 10px 0;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 1px 8px 0 #e8caef;
+        }
+        /* Form Fields */
+        label {
+            font-weight: 500;
+            color: #504e6e;
+            font-size: 15px;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .row > div {
+            flex: 1;
+        }
+        .form-input, select, textarea {
+            width: 100%;
+            padding: 7px 11px;
+            border: 1px solid #cbc3e2;
+            border-radius: 5px;
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+            margin-bottom: 6px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 8px;
+        }
+        .radio-group label,
+        .checkbox-group label {
+            margin-bottom: 0;
+        }
+        .radio-group input[type="radio"],
+        .checkbox-group input[type="checkbox"] {
+            accent-color: #ba60ea;
+            margin-right: 6px;
+        }
+        /* Dropdown select */
+        select {
+            height: 36px;
+        }
+        /* Hobbies multicolumn */
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        /* Qualification Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px #e8e6f4;
+            margin-bottom: 14px;
+        }
+        th, td {
+            padding: 7px 9px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background: #e9e6f8;
+            font-weight: 600;
+            color: #6f41ec;
+        }
+        td input {
+            width: 94%;
+            padding: 5px 8px;
+            border: 1px solid #cbc3e2;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        /* Course Radio */
+        .course-radio-group {
+            display: flex;
+            gap: 24px;
+            margin: 14px 0;
+        }
+        /* Buttons */
+        .button-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .reset-btn, .submit-btn {
+            padding: 9px 28px;
+            border-radius: 7px;
+            font-size: 16px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 7px 0 #ede6f5;
+        }
+        .reset-btn {
+            background: #fff;
+            color: #8b8bb9;
+            border: 1px solid #d4d4e5;
+            transition: background 0.16s;
+        }
+        .reset-btn:hover {
+            background: #f0e8fe;
+        }
+        .submit-btn {
+            background: linear-gradient(90deg, #ba60ea 40%, #e250b9 100%);
+            color: #fff;
+            box-shadow: 0 2px 8px 0 #e3bcec;
+        }
+        .submit-btn:hover {
+            filter: brightness(1.07);
+        }
+    </style>
+</head>
+<body>
+    <div class="centered">
+        <div class="header-box">Modern Registration Form</div>
+
+        <form class="registration-form">
+            <div class="form-title">Student Registration Form</div>
+
+            <div class="row">
+                <div>
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" class="form-input" placeholder="Enter first name">
+                </div>
+                <div>
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" class="form-input" placeholder="Enter last name">
+                </div>
+            </div>
+
+            <div>
+                <label>Date of Birth</label>
+                <div class="row">
+                    <select id="dobDay">
+                        <option>Day</option>
+                        <!-- Days 1-31 -->
+                        <script>
+                            for (let i=1; i<=31; i++) document.write(`<option value="${i}">${i}</option>`);
+                        </script>
+                    </select>
+                    <select id="dobMonth">
+                        <option>Month</option>
+                        <!-- Jan-Dec -->
+                        <script>
+                            const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+                            months.forEach((m,i) => document.write(`<option value="${i+1}">${m}</option>`));
+                        </script>
+                    </select>
+                    <select id="dobYear">
+                        <option>Year</option>
+                        <!-- Years (Current-100 years) -->
+                        <script>
+                            const y=new Date().getFullYear();
+                            for(let i=y;i>=y-100;i--)document.write(`<option value="${i}">${i}</option>`);
+                        </script>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter email address">
+                </div>
+                <div>
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" class="form-input" placeholder="Enter 10-digit mobile number">
+                </div>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                </div>
+            </div>
+
+            <label for="address">Address</label>
+            <textarea id="address" rows="2" class="form-input" placeholder="Enter your full address"></textarea>
+
+            <div class="row">
+                <div>
+                    <label for="city">City</label>
+                    <input type="text" id="city" class="form-input" placeholder="Enter city">
+                </div>
+                <div>
+                    <label for="pinCode">PIN Code</label>
+                    <input type="text" id="pinCode" class="form-input" placeholder="Enter 6-digit PIN code">
+                </div>
+                <div>
+                    <label for="state">State</label>
+                    <input type="text" id="state" class="form-input" placeholder="Enter state">
+                </div>
+            </div>
+
+            <label for="country">Country</label>
+            <select id="country" class="form-input">
+                <option>Select country</option>
+                <option>India</option>
+                <option>Canada</option>
+                <option>United States</option>
+                <option>United Kingdom</option>
+            </select>
+
+            <label>Hobbies</label>
+            <div class="checkbox-grid">
+                <label><input type="checkbox" value="Drawing"> Drawing</label>
+                <label><input type="checkbox" value="Singing"> Singing</label>
+                <label><input type="checkbox" value="Dancing"> Dancing</label>
+                <label><input type="checkbox" value="Sketching"> Sketching</label>
+                <label><input type="checkbox" value="Others"> Others</label>
+            </div>
+
+            <label>Qualification</label>
+            <table>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>Examination</th>
+                    <th>Board</th>
+                    <th>Percentage</th>
+                    <th>Year of Passing</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Class X</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Class XII</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Graduation</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Masters</td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                    <td><input type="text"></td>
+                </tr>
+            </table>
+
+            <label>Courses Applied For</label>
+            <div class="course-radio-group">
+                <label><input type="radio" name="course" value="BCA"> BCA</label>
+                <label><input type="radio" name="course" value="B.Com"> B.Com</label>
+                <label><input type="radio" name="course" value="B.Sc"> B.Sc</label>
+                <label><input type="radio" name="course" value="B.A"> B.A</label>
+            </div>
+
+            <div class="button-row">
+                <button type="reset" class="reset-btn">Reset</button>
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </form>
+
+        <div class="footer-box">Professional Registration Form</div>
+    </div>
+</body>
+</html>
